@@ -1368,6 +1368,9 @@ footer a:hover { color: var(--white); }
       // Fire-and-forget to original action
       navigator.sendBeacon(form.action, fd);
 
+      // Marks a real submission, so the thank-you page reports Lead once (not on refresh)
+      try { sessionStorage.setItem('course_lead_pending', '1'); } catch (err) {}
+
       window.location.href = 'thank-you-course.html';
     });
   });
