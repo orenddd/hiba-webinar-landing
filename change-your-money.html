@@ -369,6 +369,9 @@ section { padding: 96px 0; }
   background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg);
   overflow: hidden; box-shadow: var(--shadow-md); display: flex; flex-direction: column;
 }
+.story-video { position: relative; max-width: 860px; margin: 0 auto; padding-bottom: min(56.25%, 484px); border-radius: 20px; overflow: hidden; background: var(--ink); box-shadow: 0 24px 60px rgba(159,33,207,.18); }
+.story-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.story-cta { text-align: center; margin-top: 32px; }
 .vtest-video { position: relative; padding-bottom: 177.78%; background: var(--ink); }
 .vtest-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vtest-info { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
@@ -557,6 +560,19 @@ footer p { font-size: 13px; color: rgba(255,255,255,.45); }
   </div>
 </section>
 
+<!-- ═══ STORY VIDEO ═══ -->
+<section id="story">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">قصة حقيقية</div>
+      <h2 class="t-h2">كل شيء كان في رأسه.<br><span class="grad-text">بعد شهر أصبح لديه دخل ثابت.</span></h2>
+      <p class="t-lead">بدون إعلانات جديدة وبدون خصومات. فقط ترتيب، أرقام واضحة ورسالة صحيحة للزبون.</p>
+    </div>
+    <div class="story-video reveal"><iframe src="https://iframe.mediadelivery.net/embed/181041/b4490730-c997-4f9d-bad0-a37de74868e7?autoplay=false&loop=false&muted=false&preload=false&responsive=true" title="قصة صاحب مصلحة مع هبة حلبي" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;" allowfullscreen></iframe></div>
+    <div class="story-cta reveal"><a href="#register-top" class="btn btn-primary btn-lg">أريد أن أرتّب أرقام مصلحتي</a></div>
+  </div>
+</section>
+
 <!-- ═══ PAIN ═══ -->
 <section id="pain" class="bg-soft">
   <div class="container">
@@ -576,6 +592,32 @@ footer p { font-size: 13px; color: rgba(255,255,255,.45); }
       المشكلة ليست أنك لا تعمل بما يكفي.<br>
       المشكلة أنك تدير مصلحة كبرت <span class="grad-text">بنفس الأدوات التي فتحتها بها.</span>
     </p>
+  </div>
+</section>
+
+<section id="register-top">
+  <div class="container">
+    <div class="form-inline-wrap reveal">
+      <div class="form-card">
+        <div class="kicker">التسجيل</div>
+        <h3 class="t-h2" style="font-size:clamp(24px,3vw,34px)">مستعد أن تتوقف عن التخمين؟</h3>
+        <p class="sub">اترك تفاصيلك وسيتواصل معك فريق هبة لشرح البرنامج والتأكد أنه مناسب لمصلحتك.</p>
+        <form id="form1" novalidate>
+          <div class="form-2col">
+            <input class="field" type="text"  name="full_name" placeholder="الاسم الكامل" required>
+            <input class="field" type="tel"   name="phone"     placeholder="رقم الهاتف" required>
+          </div>
+          <div class="form-2col">
+            <input class="field" type="email" name="email"     placeholder="البريد الإلكتروني (اختياري)">
+            <input class="field" type="text"  name="company"   placeholder="اسم المصلحة / الشركة" required>
+          </div>
+          <label class="terms-line"><input type="checkbox" name="consent" value="yes" checked> أوافق على تلقّي معلومات حول البرنامج</label>
+          <p class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-lg">أريد تفاصيل البرنامج</button>
+        </form>
+        <p class="form-trust">🔒 تفاصيلك محفوظة ولن تُنقل لأي جهة أخرى</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -693,31 +735,7 @@ footer p { font-size: 13px; color: rgba(255,255,255,.45); }
 </section>
 
 <!-- ═══ FORM 1 ═══ -->
-<section id="register-top">
-  <div class="container">
-    <div class="form-inline-wrap reveal">
-      <div class="form-card">
-        <div class="kicker">التسجيل</div>
-        <h3 class="t-h2" style="font-size:clamp(24px,3vw,34px)">مستعد أن تتوقف عن التخمين؟</h3>
-        <p class="sub">اترك تفاصيلك وسيتواصل معك فريق هبة لشرح البرنامج والتأكد أنه مناسب لمصلحتك.</p>
-        <form id="form1" novalidate>
-          <div class="form-2col">
-            <input class="field" type="text"  name="full_name" placeholder="الاسم الكامل" required>
-            <input class="field" type="tel"   name="phone"     placeholder="رقم الهاتف" required>
-          </div>
-          <div class="form-2col">
-            <input class="field" type="email" name="email"     placeholder="البريد الإلكتروني" required>
-            <input class="field" type="text"  name="company"   placeholder="اسم المصلحة / الشركة" required>
-          </div>
-          <label class="terms-line"><input type="checkbox" name="consent" value="yes" checked> أوافق على تلقّي معلومات حول البرنامج</label>
-          <p class="form-error" role="alert" hidden></p>
-          <button type="submit" class="btn btn-primary btn-lg">أريد تفاصيل البرنامج</button>
-        </form>
-        <p class="form-trust">🔒 تفاصيلك محفوظة ولن تُنقل لأي جهة أخرى</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ═══ TOOLS ═══ -->
 <section id="tools" class="bg-soft">
@@ -1029,7 +1047,7 @@ footer p { font-size: 13px; color: rgba(255,255,255,.45); }
         <form id="form2" novalidate>
           <input class="field" type="text"  name="full_name" placeholder="الاسم الكامل" required>
           <input class="field" type="tel"   name="phone"     placeholder="رقم الهاتف" required>
-          <input class="field" type="email" name="email"     placeholder="البريد الإلكتروني" required>
+          <input class="field" type="email" name="email"     placeholder="البريد الإلكتروني (اختياري)">
           <input class="field" type="text"  name="company"   placeholder="اسم المصلحة / الشركة" required>
           <label class="terms-line"><input type="checkbox" name="consent" value="yes" checked> أوافق على تلقّي معلومات حول البرنامج</label>
           <p class="form-error" role="alert" hidden></p>
@@ -1179,12 +1197,20 @@ footer p { font-size: 13px; color: rgba(255,255,255,.45); }
         source:     window.location.href
       };
 
+      const q = new URLSearchParams(window.location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'campaign_id', 'adset_id', 'ad_id'].forEach(k => {
+        if (q.get(k)) payload[k] = q.get(k);
+      });
+
       fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         keepalive: true
       }).catch(() => {});
+
+      // Marks a real submission, so the thank-you page reports Lead once (not on refresh)
+      try { sessionStorage.setItem('money_lead_pending', '1'); } catch (err) {}
 
       window.location.href = 'thank-you-money.html';
     });

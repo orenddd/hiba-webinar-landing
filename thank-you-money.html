@@ -20,10 +20,19 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '291370482973620');
 fbq('track', 'PageView');
-fbq('track', 'Lead', { content_name: 'change-your-money' });
+// Lead fires once per form submission: change-your-money.html sets the flag, we consume it here.
+// If storage is blocked we can't tell, so report rather than lose a real lead.
+(function() {
+  var isNewLead = true;
+  try {
+    isNewLead = sessionStorage.getItem('money_lead_pending') === '1';
+    sessionStorage.removeItem('money_lead_pending');
+  } catch (err) {}
+  if (isNewLead) fbq('track', 'Lead', { content_name: 'change-your-money' });
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=291370482973620&ev=Lead&noscript=1"/></noscript>
+src="https://www.facebook.com/tr?id=291370482973620&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
 <style>
 :root {
