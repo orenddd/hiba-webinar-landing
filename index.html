@@ -362,6 +362,21 @@ section      { padding: 96px 0; }
 }
 .field::placeholder { color: var(--gray-300); }
 
+.biz-q { border: 0; padding: 0; margin: 4px 0 14px; text-align: right; }
+.biz-q legend { font-size: 15px; font-weight: 600; color: var(--gray-700); margin-bottom: 10px; padding: 0; }
+.biz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.biz-opt { position: relative; cursor: pointer; }
+.biz-opt input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.biz-opt span {
+  display: block; padding: 13px 16px; text-align: center; font-size: 15px; font-weight: 600;
+  color: var(--gray-700); background: var(--white);
+  border: 1.5px solid var(--gray-300); border-radius: var(--radius-md);
+  transition: border-color .2s, box-shadow .2s, color .2s;
+}
+.biz-opt input:checked + span { border-color: var(--purple); color: var(--purple); box-shadow: inset 0 0 0 1px var(--purple); }
+.biz-opt input:focus-visible + span { box-shadow: 0 0 0 3px rgba(148,33,219,.2); }
+.company-row[hidden] { display: none; }
+
 .terms-line {
   display: flex;
   align-items: center;
@@ -677,7 +692,7 @@ footer a:hover { color: var(--white); }
 
       <!-- Text -->
       <div>
-        <div class="hero-eyebrow">✦ الدفعة القادمة <bdi dir="ltr">8.12</bdi> · والتي تليها <bdi dir="ltr">18.01</bdi></div>
+        <div class="hero-eyebrow">✦ الدفعة القادمة تبدأ <bdi dir="ltr">26.01</bdi></div>
         <h1 class="t-display hero-title">
           برنامج<br><span class="grad">THE CHANGE</span>
         </h1>
@@ -708,11 +723,11 @@ footer a:hover { color: var(--white); }
       </div>
       <div class="stat-item reveal d2">
         <div class="stat-num">3<span style="font-size:18px;font-weight:500"> ساعات</span></div>
-        <div class="stat-desc">دفعة <bdi dir="ltr">8.12</bdi>: <bdi dir="ltr">16:00 – 19:00</bdi><br>دفعة <bdi dir="ltr">18.01</bdi>: <bdi dir="ltr">10:00 – 13:00</bdi></div>
+        <div class="stat-desc">مدة كل لقاء</div>
       </div>
       <div class="stat-item reveal d3">
-        <div class="stat-num">الثلاثاء / الاثنين</div>
-        <div class="stat-desc">دفعة <bdi dir="ltr">8.12</bdi>: أيام الثلاثاء<br>دفعة <bdi dir="ltr">18.01</bdi>: أيام الاثنين<br>جدول ثابت أسبوعياً</div>
+        <div class="stat-num">الثلاثاء</div>
+        <div class="stat-desc">دفعة <bdi dir="ltr">26.01</bdi><br>جدول ثابت أسبوعياً</div>
       </div>
       <div class="stat-item reveal d4">
         <div class="stat-num">مجموعة صغيرة</div>
@@ -721,6 +736,54 @@ footer a:hover { color: var(--white); }
     </div>
   </div>
 </section>
+
+<!-- ═══ FORM 1 ════════════════════════════════════════ -->
+<div class="form-wrapper" id="register-1">
+  <div class="container">
+    <div class="form-card reveal-scale">
+      <div class="badge" style="margin-bottom:16px">التسجيل</div>
+      <h2 class="t-h2" style="margin-bottom:8px">سجّل الآن — <span class="grad">الأماكن محدودة</span></h2>
+      <p class="sub">أدخل بياناتك وسيتواصل معك فريقنا في أقرب وقت</p>
+
+      <form method="post" action="./ic13" id="form1">
+        <div class="form-row">
+          <input class="field" type="text"
+            name="uf__c46acf62627647a093b816ab23997b18_first_name_475441"
+            placeholder="الاسم الأول" required>
+          <input class="field" type="text"
+            name="uf__c46acf62627647a093b816ab23997b18_last_name_475440"
+            placeholder="الاسم الأخير" required>
+        </div>
+        <div class="form-row">
+          <input class="field" type="email"
+            name="uf__c46acf62627647a093b816ab23997b18_email_475438"
+            placeholder="البريد الإلكتروني" required>
+          <input class="field" type="tel"
+            name="uf__c46acf62627647a093b816ab23997b18_mobile_475439"
+            placeholder="رقم الهاتف" required>
+        </div>
+        <fieldset class="biz-q">
+          <legend>هل عندك مصلحة فعّالة؟</legend>
+          <div class="biz-opts">
+            <label class="biz-opt"><input type="radio" name="has_business" value="yes" required><span>نعم</span></label>
+            <label class="biz-opt"><input type="radio" name="has_business" value="no"><span>لا</span></label>
+          </div>
+        </fieldset>
+        <div class="form-row-1 company-row" hidden>
+          <input class="field" type="text" name="company_name"
+            placeholder="ما اسم المصلحة؟" aria-label="ما اسم المصلحة؟" disabled>
+        </div>
+        <div class="terms-line">
+          <input type="checkbox"
+            name="uf_confirmation_c46acf62627647a093b816ab23997b18"
+            value="yes" id="t1" checked>
+          <label for="t1">أوافق على <a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">شروط الخدمة</a></label>
+        </div>
+        <button type="submit" class="btn btn-primary btn-xl" style="width:100%">أريد التسجيل</button>
+      </form>
+    </div>
+  </div>
+</div>
 
 <!-- ═══ INTRO ════════════════════════════════════════ -->
 <section id="intro">
@@ -789,48 +852,6 @@ footer a:hover { color: var(--white); }
     </div>
   </div>
 </section>
-
-<!-- ═══ FORM 1 ════════════════════════════════════════ -->
-<div class="form-wrapper" id="register-1">
-  <div class="container">
-    <div class="form-card reveal-scale">
-      <div class="badge" style="margin-bottom:16px">التسجيل</div>
-      <h2 class="t-h2" style="margin-bottom:8px">سجّل الآن — <span class="grad">الأماكن محدودة</span></h2>
-      <p class="sub">أدخل بياناتك وسيتواصل معك فريقنا في أقرب وقت</p>
-
-      <form method="post" action="./ic13" id="form1">
-        <div class="form-row">
-          <input class="field" type="text"
-            name="uf__c46acf62627647a093b816ab23997b18_first_name_475441"
-            placeholder="الاسم الأول" required>
-          <input class="field" type="text"
-            name="uf__c46acf62627647a093b816ab23997b18_last_name_475440"
-            placeholder="الاسم الأخير" required>
-        </div>
-        <div class="form-row">
-          <input class="field" type="email"
-            name="uf__c46acf62627647a093b816ab23997b18_email_475438"
-            placeholder="البريد الإلكتروني" required>
-          <input class="field" type="tel"
-            name="uf__c46acf62627647a093b816ab23997b18_mobile_475439"
-            placeholder="رقم الهاتف" required>
-        </div>
-        <div class="form-row-1">
-          <input class="field" type="text"
-            name="company_name"
-            placeholder="اسم الشركة" required>
-        </div>
-        <div class="terms-line">
-          <input type="checkbox"
-            name="uf_confirmation_c46acf62627647a093b816ab23997b18"
-            value="yes" id="t1" checked>
-          <label for="t1">أوافق على <a href="#">سياسة الخصوصية</a> و<a href="#">شروط الخدمة</a></label>
-        </div>
-        <button type="submit" class="btn btn-primary btn-xl" style="width:100%">أريد التسجيل</button>
-      </form>
-    </div>
-  </div>
-</div>
 
 <!-- ═══ THE CHANGE ══════════════════════════════════ -->
 <section id="the-change">
@@ -905,16 +926,16 @@ footer a:hover { color: var(--white); }
       <div class="struct-card reveal d2">
         <span class="struct-icon">⏱️</span>
         <div class="struct-num">3</div>
-        <div class="struct-label">ساعات لكل لقاء<br>دفعة <bdi dir="ltr">8.12</bdi>: <bdi dir="ltr">16:00 – 19:00</bdi><br>دفعة <bdi dir="ltr">18.01</bdi>: <bdi dir="ltr">10:00 – 13:00</bdi></div>
+        <div class="struct-label">ساعات لكل لقاء</div>
       </div>
       <div class="struct-card reveal d3">
         <span class="struct-icon">📅</span>
-        <div class="struct-num" style="font-size:22px">الثلاثاء / الاثنين</div>
-        <div class="struct-label">دفعة <bdi dir="ltr">8.12</bdi>: أيام الثلاثاء<br>دفعة <bdi dir="ltr">18.01</bdi>: أيام الاثنين<br>جدول ثابت أسبوعياً</div>
+        <div class="struct-num" style="font-size:22px">الثلاثاء</div>
+        <div class="struct-label">دفعة <bdi dir="ltr">26.01</bdi><br>جدول ثابت أسبوعياً</div>
       </div>
       <div class="struct-card reveal d4">
         <span class="struct-icon">🗓️</span>
-        <div class="struct-num" style="font-size:22px"><bdi dir="ltr">8.12</bdi> · <bdi dir="ltr">18.01</bdi></div>
+        <div class="struct-num" style="font-size:22px"><bdi dir="ltr">26.01</bdi></div>
         <div class="struct-label">مواعيد البداية</div>
       </div>
     </div>
@@ -1283,16 +1304,22 @@ footer a:hover { color: var(--white); }
             name="uf__c46acf62627647a093b816ab23997b18_mobile_475439"
             placeholder="رقم الهاتف" required>
         </div>
-        <div class="form-row-1">
-          <input class="field" type="text"
-            name="company_name"
-            placeholder="اسم الشركة" required>
+        <fieldset class="biz-q">
+          <legend>هل عندك مصلحة فعّالة؟</legend>
+          <div class="biz-opts">
+            <label class="biz-opt"><input type="radio" name="has_business" value="yes" required><span>نعم</span></label>
+            <label class="biz-opt"><input type="radio" name="has_business" value="no"><span>لا</span></label>
+          </div>
+        </fieldset>
+        <div class="form-row-1 company-row" hidden>
+          <input class="field" type="text" name="company_name"
+            placeholder="ما اسم المصلحة؟" aria-label="ما اسم المصلحة؟" disabled>
         </div>
         <div class="terms-line">
           <input type="checkbox"
             name="uf_confirmation_c46acf62627647a093b816ab23997b18"
             value="yes" id="t2" checked>
-          <label for="t2">أوافق على <a href="#">سياسة الخصوصية</a> و<a href="#">شروط الخدمة</a></label>
+          <label for="t2">أوافق على <a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">سياسة الخصوصية</a> و<a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">شروط الخدمة</a></label>
         </div>
         <button type="submit" class="btn btn-primary btn-xl" style="width:100%">أريد التسجيل في THE CHANGE</button>
       </form>
@@ -1305,9 +1332,9 @@ footer a:hover { color: var(--white); }
   <img src="https://content.vp4.me/info_wewin-consulting_com/Content/logo-HIBA-convert_900x369-r.png" alt="هبة الحلبي">
   <p>© 2026 هبة الحلبي — جميع الحقوق محفوظة</p>
   <p>
-    <a href="#">سياسة الخصوصية</a>
-    <a href="#">شروط الخدمة</a>
-    <a href="#">تواصل معنا</a>
+    <a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">سياسة الخصوصية</a>
+    <a href="https://wewin-consulting.com/privacy-policy/" target="_blank" rel="noopener">شروط الخدمة</a>
+    <a href="https://wa.me/972548994600" target="_blank" rel="noopener">تواصل معنا</a>
   </p>
 </footer>
 
@@ -1340,6 +1367,19 @@ footer a:hover { color: var(--white); }
   ['form1', 'form2'].forEach(id => {
     const form = document.getElementById(id);
     if (!form) return;
+    // Company name is asked only when there is an active business
+    const companyRow = form.querySelector('.company-row');
+    const companyInput = companyRow.querySelector('input');
+    form.querySelectorAll('input[name="has_business"]').forEach(r => {
+      r.addEventListener('change', () => {
+        const yes = form.elements.has_business.value === 'yes';
+        companyRow.hidden = !yes;
+        companyInput.disabled = !yes;
+        companyInput.required = yes;
+        if (yes) companyInput.focus();
+      });
+    });
+
     form.addEventListener('submit', function(e) {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
@@ -1352,7 +1392,8 @@ footer a:hover { color: var(--white); }
         last_name:  fd.get('uf__c46acf62627647a093b816ab23997b18_last_name_475440'),
         email:      fd.get('uf__c46acf62627647a093b816ab23997b18_email_475438'),
         phone:      fd.get('uf__c46acf62627647a093b816ab23997b18_mobile_475439'),
-        company:    fd.get('company_name'),
+        company:    fd.get('has_business') === 'yes' ? fd.get('company_name') : 'لا توجد مصلحة فعّالة',
+        has_business: fd.get('has_business'),
         form_id:    id,
         source:     window.location.href
       };
